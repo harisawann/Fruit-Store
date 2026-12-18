@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+bin/
+obj/
+dist/
+coverage/
+TestResults/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Secrets and local configuration - never commit
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.pem
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

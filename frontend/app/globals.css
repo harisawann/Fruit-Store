@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Phase 1 placeholder. Brand colours, typography and RTL rules arrive in Phase 2. */
+body {
+  font-family: system-ui, sans-serif;
+}
