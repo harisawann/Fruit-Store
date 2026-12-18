@@ -2,7 +2,7 @@
 
 ## Current state
 - **Phase 0: approved 2026-12-17**, including the §2.3 notes and the §3 sequencing changes, with no modifications.
-- **Phase 1 (project initialization): in progress.** Step 1 is tool inspection on your Windows machine; I'm waiting for your results.
+- **Phase 1 (project initialization): all automated checks passed (2026-12-18).** Waiting for your manual dev-server check (§1a) and your approval before Phase 2.
 
 ---
 
@@ -19,6 +19,46 @@
 - Phase 1 begins by inspecting installed tools (Node.js, .NET SDK, SQL Server, Git, VS Code, Docker/WSL) and reporting gaps.
 - Windows specifics to handle in Phase 1: `.gitattributes` line endings, long-path setting, Azurite and Redis via Docker Desktop/WSL (or in-memory fallback), user-secrets for connection strings.
 - These Phase 0 documents were written in a cloud sandbox. They are saved in the Fruit Store project and are also provided as a zip to copy into the repo's `docs/` folder in Phase 1.
+
+---
+
+## 1a. Phase 1 report (2026-12-18)
+
+**Project location:** `C:\dev\FruitStore` (Desktop is inside OneDrive, which breaks `node_modules` and build folders; a Desktop shortcut can point to it). First commit: `f764364`, 80 files.
+
+**Requirements implemented**
+| ID | Status | Note |
+|---|---|---|
+| DOC-02 | Done | Root README, `.env.example`, `.gitignore`, `.gitattributes`, no credentials anywhere |
+| SEC-04 | Partly | Connection string in .NET user-secrets, `.env.local` git-ignored, commit blocked if secret-like files are staged. Key Vault comes in Phase 17 |
+| API-01 | Started | `/api/v1/health` exists; versioned base route in place |
+| (Phase 1 tasks) | Done | Next.js, ASP.NET Core solution (5 projects), TypeScript, Tailwind, env configuration, frontend-to-API proxy, Git repo, READMEs |
+
+**Tests run**
+| Check | Result |
+|---|---|
+| Backend build (5 projects) | Passed |
+| Backend tests | 1 of 1 passed (health endpoint returns 503 "degraded" and leaks no details when the database is unreachable) |
+| Frontend TypeScript, lint, production build | Passed |
+| Real SQL Server connection through the API | Passed: `/api/v1/health` returned 200 "healthy", database "connected" (`.\SQLEXPRESS`, `FruitStoreDB`) |
+| Secret-file check before commit | Passed |
+| Frontend page and `/api/v1` proxy against a stub API | Passed (in the cloud sandbox) |
+| **Both dev servers together in your browser** | **Pending, see below** |
+
+**Installed versions:** .NET SDK 10.0.401, EF Core 10.0.16 (pinned), Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, Node 22.17.1, npm 10.9.2, SQL Server 2025 Express (17.0.1000.7).
+
+**Problems found and fixed in this phase**
+1. Desktop is inside OneDrive, so the project moved to `C:\dev\FruitStore`.
+2. NuGet's newest EF Core (11.x) does not support .NET 10, so packages are pinned to 10.x.
+3. `sqlcmd` on your machine is broken (not needed); SQL access was verified through .NET instead.
+4. Windows long paths enabled.
+
+**Open items**
+- **Manual check pending:** run the API and the frontend together and open http://localhost:3000.
+- **`FruitStoreDB` already existed** on your instance with unknown contents. Phase 3 will not create, drop or alter anything until we have inspected it and you decide.
+- **GitHub:** the repository is local only. It still needs to be pushed to a private GitHub repository (needs your account).
+- Docker and WSL are not installed, so Redis uses the in-memory fallback until Phase 4/16.
+- Next.js 16 enables `cacheComponents` by default; I kept it.
 
 ---
 
@@ -46,6 +86,7 @@
 | D16 | Architecture | Modular monolith |
 | D17 | Hosting | Vercel frontend, Azure backend, SQL Server database |
 | D18 | Payments | Real merchant credentials only; no fake integrations |
+| D19 | Project folder | `C:\dev\FruitStore` (outside OneDrive), Desktop shortcut optional |
 
 ### 2.2 Your implementation conditions and how they are met
 
@@ -183,5 +224,5 @@ Hangfire core, Serilog, k6, Playwright etc. are open-source tools with no accoun
 | Phase | Status | Approved by you |
 |---|---|---|
 | 0 | Complete | ☑ 2026-12-17 |
-| 1 | In progress (awaiting tool-inspection results) | ☐ |
+| 1 | Automated checks passed; manual dev-server check pending | ☐ |
 | 2–18 | Not started | n/a |

@@ -1,6 +1,6 @@
 # ARCHITECTURE: Fruit E-Commerce Platform
 
-Status: revision 2 (2026-12-16), incorporating your approved decisions; awaiting your approval before Phase 1. Remaining open items are listed in DEVELOPMENT-PROGRESS.md §2.
+Status: revision 2 (2026-12-16), approved 2026-12-17; updated with Phase 1 findings on 2026-12-18. Remaining open items are listed in DEVELOPMENT-PROGRESS.md §2.
 
 ## 1. Style and principles
 
@@ -15,8 +15,8 @@ Status: revision 2 (2026-12-16), incorporating your approved decisions; awaiting
 | Layer | Choice | Notes |
 |---|---|---|
 | Frontend | Next.js (App Router), React, TypeScript, Tailwind, Framer Motion, React Hook Form + Zod, TanStack Query | Hosted on Vercel. Admin is a separate route group with its own layout |
-| Backend | C#, ASP.NET Core Web API, EF Core, ASP.NET Core Identity, Swagger, Hangfire | Current LTS .NET to be confirmed in Phase 1 |
-| Database | SQL Server, database `FruitStoreDB`, EF Core migrations | Local dev: your existing SQL Server. Production: Azure SQL (proposed) |
+| Backend | C#, ASP.NET Core Web API, EF Core, ASP.NET Core Identity, Swagger, Hangfire | .NET 10 (LTS), EF Core 10.0.x. Do not upgrade to EF Core 11 until the project moves to .NET 11 |
+| Database | SQL Server, database `FruitStoreDB`, EF Core migrations | Local dev: SQL Server 2025 Express (`.\SQLEXPRESS`). Production: Azure SQL (proposed). Avoid features not available in Azure SQL |
 | Cache/coordination | Redis | Output caches for catalog reads, distributed rate limiting, short-lived locks |
 | Files | Azure Blob Storage (proposed) behind a storage interface; Azurite emulator for dev | Images served through a CDN, with Next.js image optimisation |
 | CI/CD | GitHub + GitHub Actions | Separate dev/staging/prod configs |

@@ -183,7 +183,7 @@ Status legend: ☐ not started, ◐ in progress, ☑ done and tested. Every item
 | ID | Requirement | Phase | Status |
 |---|---|---|---|
 | DOC-01 | docs/ set: REQUIREMENTS, ARCHITECTURE, DATABASE-DESIGN, ERD, API-DOCUMENTATION, SECURITY, DEPLOYMENT, TESTING, BUSINESS-RULES, INVENTORY-WORKFLOW, PAYMENT-WORKFLOW, ORDER-WORKFLOW, DEVELOPMENT-PROGRESS | 0 (structure), updated every phase | ◐ |
-| DOC-02 | Root README.md, .env.example, .gitignore, with no credentials anywhere | 1 | ☐ |
+| DOC-02 | Root README.md, .env.example, .gitignore, with no credentials anywhere | 1 | ☑ |
 
 ---
 
