@@ -1,0 +1,70 @@
+import type { Dictionary } from "./en";
+
+// NOTE: Urdu wording is a first draft and should be reviewed by a native speaker before launch.
+export const ur: Dictionary = {
+  site: {
+    tagline: "تازہ پھل، پوری دیکھ بھال کے ساتھ آپ کے دروازے تک۔",
+  },
+  nav: {
+    primary: "مرکزی نیویگیشن",
+    home: "ہوم",
+    shop: "شاپ",
+    about: "ہمارے بارے میں",
+    help: "مدد",
+    contact: "رابطہ",
+    menu: "مینو کھولیں",
+    closeMenu: "مینو بند کریں",
+  },
+  header: {
+    search: "تلاش",
+    searchPlaceholder: "پھل تلاش کریں",
+    searchSubmit: "تلاش کریں",
+    account: "میرا اکاؤنٹ",
+    cart: "شاپنگ کارٹ",
+    cartCount: "شاپنگ کارٹ، {count} اشیاء",
+    language: "زبان",
+    switchLanguage: "زبان تبدیل کریں",
+  },
+  footer: {
+    about: "ہمارے بارے میں",
+    quickLinks: "فوری روابط",
+    categories: "اقسام کے مطابق خریداری",
+    policies: "پالیسیاں",
+    followUs: "ہمیں فالو کریں",
+    contactUs: "رابطہ",
+    rights: "جملہ حقوق محفوظ ہیں۔",
+  },
+  common: {
+    skipToContent: "مرکزی مواد پر جائیں",
+    loading: "لوڈ ہو رہا ہے",
+    retry: "دوبارہ کوشش کریں",
+    close: "بند کریں",
+    required: "ضروری",
+    optional: "اختیاری",
+    backHome: "ہوم پیج پر واپس جائیں",
+  },
+  states: {
+    emptyTitle: "ابھی کچھ موجود نہیں",
+    emptyBody: "اس وقت دکھانے کے لیے کچھ موجود نہیں ہے۔",
+    errorTitle: "کچھ غلط ہو گیا",
+    errorBody: "ہم یہ صفحہ لوڈ نہیں کر سکے۔ براہِ کرم دوبارہ کوشش کریں۔",
+    notFoundTitle: "صفحہ نہیں ملا",
+    notFoundBody: "جو صفحہ آپ تلاش کر رہے ہیں وہ موجود نہیں یا منتقل ہو چکا ہے۔",
+    soonTitle: "یہ صفحہ جلد دستیاب ہوگا",
+    soonBody: "یہ حصہ ترقی کے اگلے مراحل میں مکمل کیا جائے گا۔",
+  },
+  forms: {
+    name: "پورا نام",
+    email: "ای میل",
+    phone: "فون نمبر",
+    message: "پیغام",
+    send: "بھیجیں",
+    demoSuccess: "صرف ڈیمو: فارم درست ہے۔ کچھ بھیجا نہیں گیا۔",
+  },
+  validation: {
+    required: "یہ خانہ ضروری ہے۔",
+    email: "براہِ کرم درست ای میل پتہ درج کریں۔",
+    phone: "براہِ کرم درست فون نمبر درج کریں۔",
+    minLength: "کم از کم {min} حروف درج کریں۔",
+  },
+};

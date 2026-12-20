@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 const apiBase = process.env.API_BASE_URL;
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
